@@ -319,7 +319,7 @@ summary{cursor:pointer}
 #xr[data-s="6"] .spark{animation:xrTw .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes xrTw{from{transform:scale(.6)}to{transform:scale(1.15)}}
 #xr[data-s="6"] .think{opacity:1;animation:xrPop .4s both;transform-box:fill-box;transform-origin:0 100%}
-#xr[data-s="0"] .walk{animation:xrWalk .8s cubic-bezier(.3,.7,.3,1) both}
+#xr[data-s="0"] .walk{animation:xrWalk 1.8s cubic-bezier(.3,.7,.3,1) both}
 @keyframes xrWalk{0%{transform:translate(-280px,0)}20%{transform:translate(-220px,-7px)}40%{transform:translate(-150px,0)}60%{transform:translate(-90px,-7px)}80%{transform:translate(-30px,0)}100%{transform:none}}
 /* 條碼 */
 #xr .laser,#xr .pop{opacity:0}
@@ -331,11 +331,11 @@ summary{cursor:pointer}
 @keyframes xrPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 /* 檢體管與檢體架 */
 #xr .tube{transform-box:fill-box;transform-origin:center}
-#xr[data-s="2"] .tube{animation:xrFlip .22s ease-in-out 4 alternate}
+#xr[data-s="2"] .tube{animation:xrFlip .4s ease-in-out 10 alternate}
 @keyframes xrFlip{from{transform:rotate(0)}to{transform:rotate(180deg)}}
-#xr[data-s="3"] .tube{animation:xrTubeGo 1.1s ease-in-out both}
+#xr[data-s="3"] .tube{animation:xrTubeGo 2.4s ease-in-out both}
 @keyframes xrTubeGo{0%{transform:translate(0,0)}35%{transform:translate(44px,-10px)}100%{transform:translate(274px,-10px)}}
-#xr[data-s="3"] .rack{animation:xrRackGo 1.1s ease-in-out both}
+#xr[data-s="3"] .rack{animation:xrRackGo 2.4s ease-in-out both}
 @keyframes xrRackGo{0%,35%{transform:translate(0,0)}100%{transform:translate(230px,0)}}
 #xr[data-s="4"] .tube,#xr[data-s="5"] .tube,#xr[data-s="6"] .tube{transform:translate(274px,-10px)}
 #xr[data-s="4"] .rack,#xr[data-s="5"] .rack,#xr[data-s="6"] .rack{transform:translate(230px,0)}
@@ -343,7 +343,7 @@ summary{cursor:pointer}
 @keyframes xrRoll{to{stroke-dashoffset:-16}}
 /* 儀器 */
 #xr .barf{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
-#xr[data-s="4"] .barf{transition:transform 1.2s linear;transform:scaleX(1)}
+#xr[data-s="4"] .barf{transition:transform 4.6s linear;transform:scaleX(1)}
 #xr[data-s="5"] .barf,#xr[data-s="6"] .barf{transform:scaleX(1)}
 #xr[data-s="4"] .mod{animation:xrHum .13s infinite alternate}
 @keyframes xrHum{to{transform:translateY(1.4px)}}
@@ -359,7 +359,7 @@ summary{cursor:pointer}
 #xr[data-s="4"] .cellp:nth-of-type(4){animation-delay:.75s}
 @keyframes xrCell{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
 #xr .slide{transform:translateY(46px)}
-#xr[data-s="6"] .slide{animation:xrSlide .7s .3s cubic-bezier(.2,.8,.2,1) both}
+#xr[data-s="6"] .slide{animation:xrSlide 1.2s .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes xrSlide{from{transform:translateY(46px)}to{transform:none}}
 #xr .flagi{opacity:0}
 #xr[data-s="5"] .flagi,#xr[data-s="6"] .flagi{opacity:1;animation:xrLed .45s infinite alternate}
@@ -368,7 +368,7 @@ summary{cursor:pointer}
 #xr[data-s="5"] .report{animation:xrRep .5s .1s cubic-bezier(.2,1.4,.4,1) both}
 #xr[data-s="6"] .report{opacity:1}
 #xr .hold{opacity:0}
-#xr[data-s="6"] .hold{opacity:1;animation:xrLed .4s 4 alternate}
+#xr[data-s="6"] .hold{opacity:1;animation:xrLed .4s infinite alternate}
 #xr[data-s="6"] .report>rect:first-child{stroke:#c93a63;stroke-width:3.5}
 .flash{animation:xrFlash 1.6s ease-out}
 @keyframes xrFlash{0%,40%{box-shadow:0 0 0 5px #f5b82e}100%{box-shadow:0 0 0 0 transparent}}
@@ -377,6 +377,13 @@ summary{cursor:pointer}
 #xr[data-s="6"] .stamp{animation:xrStamp .45s 1s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes xrStamp{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:rotate(-12deg)}}
 @media (prefers-reduced-motion:reduce){#xr *{animation-duration:.01s!important;transition-duration:.01s!important}}
+#xr .xr-cap .xr-face{width:68px;height:68px;border-radius:50%;border:3px solid #7fd3ea;flex:none;background:#fdf6e3}
+/* 性別選擇 */
+.gender-row{display:flex;gap:10px}
+.gender-row button{flex:1;display:flex;align-items:center;gap:10px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;text-align:left}
+.gender-row button svg{width:46px;height:50px;border-radius:50%;background:#fdf6e3;flex:none}
+.gender-row button[aria-pressed=true]{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent)}
+.gender-row button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 /* 首頁：略過動畫開關 */
 .xr-home{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:15px;text-align:left;line-height:1.3}
 .xr-home:hover{background:rgba(255,255,255,.22)}
@@ -3705,7 +3712,7 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
   }
 
   let net = null, view = null, screen = 'home', lastKey = '', offset = 0, message = '';
-  const form = { name: '', pin: '', avatar: Math.floor(Math.random() * 12), length: 25, time: 1, teams: 4, teamNames: [] };
+  const form = { gender: '男', name: '', pin: '', avatar: Math.floor(Math.random() * 12), length: 25, time: 1, teams: 4, teamNames: [] };
   let sound = true, audio = null, lanBase = '', watcher = null;
 
   function beep(freqs, dur) {
@@ -4057,6 +4064,7 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
       <p class="mute" style="margin-top:18px">病例數值為隨機生成的虛擬教學資料，影像為實例圖片，皆不可作為臨床診療依據。</p></div>`;
   }
 
+  const genderPicker = () => `<div class="stack" style="gap:6px" role="group" aria-label="性別（決定上機動畫的醫檢師角色）"><p class="mute">性別（決定上機動畫的 Q 版醫檢師）</p><div class="gender-row">${[['男', '男生', '帥氣醫檢師'], ['女', '女生', '甜美醫檢師']].map(([g, t, sub]) => `<button type="button" id="gender${g === '男' ? 'M' : 'F'}" data-act="gender" data-g="${g}" aria-pressed="${form.gender === g}"><svg viewBox="56 32 168 190" aria-hidden="true">${xrHead(g)}</svg><span>${t}<small>${sub}</small></span></button>`).join('')}</div></div>`;
   const avatarPicker = () => `<div class="avatars" role="group" aria-label="選擇頭像">${Array.from({ length: 12 }, (_, i) => `<button id="av${i}" data-act="avatar" data-i="${i}" aria-pressed="${form.avatar === i}" aria-label="頭像 ${i + 1}">${avatar(i)}</button>`).join('')}</div>`;
 
   function joinHTML() {
@@ -4080,9 +4088,9 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
   function setupHTML() {
     const team = form.mode === 'team';
     const names = team
-      ? `<div><p class="mute">組數</p>${seg('teams', form.teams, [[2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']])}</div>
+      ? `${genderPicker()}<div><p class="mute">組數</p>${seg('teams', form.teams, [[2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']])}</div>
          ${Array.from({ length: form.teams }, (_, i) => `<div class="row" style="flex-wrap:nowrap">${avatar(i)}<input type="text" id="team${i}" data-team="${i}" maxlength="14" aria-label="第 ${i + 1} 組名稱" value="${esc(form.teamNames[i] || `第 ${i + 1} 組`)}"></div>`).join('')}`
-      : `<label for="name">暱稱</label><input type="text" id="name" data-field="name" maxlength="14" value="${esc(form.name)}" placeholder="檢驗新手">${avatarPicker()}`;
+      : `<label for="name">暱稱</label><input type="text" id="name" data-field="name" maxlength="14" value="${esc(form.name)}" placeholder="檢驗新手">${genderPicker()}${avatarPicker()}`;
     return `<div>${top()}<div class="card stack" style="max-width:480px;margin:0 auto" data-form="setup"><h2>${team ? '分組對戰' : '單人練習'}</h2>${names}${settingsHTML(form)}<button type="button" class="btn big" data-act="submit">開始開盒</button></div></div>`;
   }
 
@@ -4094,17 +4102,24 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
     return `<div>${top(status(v))}<main class="stack">${body}</main></div>`;
   }
 
+  function p2pBaseGet() { try { return localStorage.getItem('bbBase') || ''; } catch (e) { return ''; } }
+  function p2pBaseSet(u) { try { if (u) localStorage.setItem('bbBase', u); else localStorage.removeItem('bbBase'); } catch (e) { /* 無法儲存 */ } }
   function lobbyHTML(v) {
     const chips = `<div class="chips">${v.players.map((p) => `<span class="chip">${avatar(p.avatar)}${esc(p.name)}${v.host ? `<button data-act="kick" data-id="${esc(p.id)}" aria-label="移除 ${esc(p.name)}">✕</button>` : ''}</span>`).join('')}</div>`;
     if (!v.host) return `<div class="card stack center">${avatar(v.me.avatar)}<h2>${esc(v.me.name)}，你已加入</h2><p>等主持人開始遊戲。看看還有誰在房間：</p>${chips}</div>`;
     const p2p = !!(net && net.p2p);
     const local = !p2p && /^(localhost|127\.|\[::1\])/.test(location.host);
-    const base = p2p ? location.href.split('#')[0].split('?')[0] : local && lanBase ? lanBase : location.origin + location.pathname.replace(/\/$/, '');
-    const url = p2p ? `${base}?pin=${v.pin}` : `${base}/?pin=${v.pin}`;
-    const p2pNote = !p2p ? '' : location.protocol === 'file:' ? '<p class="err">目前是從電腦裡的檔案開啟，手機掃不進來。請先把這個 HTML 上傳到網站（例如 GitHub Pages、Netlify），再用網址開啟。</p>' : net.ready ? '<p class="mute">學員用手機相機掃描 QR Code，輸入暱稱即可加入</p>' : '<p class="mute">正在建立連線房間…</p>';
-    return `<div class="lobby"><div class="stack"><div class="card center stack"><p>用手機開啟下方網址，或掃描 QR Code</p><p class="url">${esc(base)}</p><div class="pinbig">${esc(v.pin)}</div></div>
+    const pageOk = /^https?:$/.test(location.protocol);
+    const saved = p2pBaseGet();
+    const base = p2p ? (pageOk ? location.href.split('#')[0].split('?')[0] : saved) : local && lanBase ? lanBase : location.origin + location.pathname.replace(/\/$/, '');
+    const url = base ? (p2p ? `${base}?pin=${v.pin}` : `${base}/?pin=${v.pin}`) : '';
+    const ask = `<label class="stack" style="text-align:left;gap:6px">上傳到網站後的遊戲網址<input id="bbbase" type="url" inputmode="url" placeholder="https://你的帳號.github.io/遊戲名稱/" value="${esc(saved)}"></label><button class="btn" data-act="savebase">產生 QR Code</button>`;
+    const p2pNote = !p2p ? '' : !pageOk && !base
+      ? `<p class="err">這個畫面沒有公開網址（目前是「${esc(location.protocol === 'file:' ? '電腦檔案' : '預覽視窗')}」），手機掃不進來。請先把 HTML 上傳到網站，用網址開啟；或在下面貼上網站網址。</p>${ask}`
+      : (!pageOk ? `<p class="mute">QR Code 使用你貼上的網址。<button class="btn ghost small" data-act="editbase">更改網址</button></p>` : '') + (net.ready ? '<p class="mute">學員用手機相機掃描 QR Code，輸入暱稱即可加入</p>' : '<p class="mute">正在建立連線房間…</p>');
+    return `<div class="lobby"><div class="stack"><div class="card center stack"><p>用手機開啟下方網址，或掃描 QR Code</p><p class="url">${esc(base || '（尚未設定網址）')}</p><div class="pinbig">${esc(v.pin)}</div></div>
       <div class="card stack"><div class="row"><h3 style="margin:0">已加入 ${v.players.length} 人</h3><span class="spacer" style="flex:1"></span><button class="btn big" data-act="start" ${v.players.length ? '' : 'disabled'}>開始遊戲</button></div>${v.players.length ? chips : '<p class="mute">等待第一位玩家加入…</p>'}</div></div>
-      <div class="stack"><div class="card stack center"><div class="qr" id="qr" data-url="${esc(url)}"></div>${local && !lanBase ? '<p class="err">偵測不到區域網路位址，請先連上 Wi-Fi 再重新整理。</p>' : ''}${p2pNote}</div><div class="card">${settingsHTML(v.settings)}</div></div></div>`;
+      <div class="stack"><div class="card stack center">${url ? `<div class="qr" id="qr" data-url="${esc(url)}"></div>` : ''}${local && !lanBase ? '<p class="err">偵測不到區域網路位址，請先連上 Wi-Fi 再重新整理。</p>' : ''}${p2pNote}</div><div class="card">${settingsHTML(v.settings)}</div></div></div>`;
   }
 
   const boxArt = (cls, mark) => `<svg viewBox="0 0 140 130" aria-hidden="true"><rect x="22" y="52" width="96" height="70" rx="10" style="fill:var(--${cls})"/><rect x="62" y="52" width="16" height="70" fill="#fff" opacity=".35"/><text x="70" y="103" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="sans-serif">${mark}</text><g class="lid"><rect x="14" y="34" width="112" height="24" rx="8" style="fill:var(--${cls})"/><rect x="62" y="34" width="16" height="24" fill="#fff" opacity=".35"/><path d="M70 34c-8-22-34-14-22-3 4 4 14 3 22 3zm0 0c8-22 34-14 22-3-4 4-14 3-22 3z" style="fill:var(--${cls})"/></g></svg>`;
@@ -4238,7 +4253,39 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
   let xrEl = null, xrT = [], xrRoll = 0;
   let xrOn = (() => { try { return localStorage.getItem('bbXR') !== 'off'; } catch (e) { return true; } })();
   const xrSave = () => { try { localStorage.setItem('bbXR', xrOn ? 'on' : 'off'); } catch (e) { /* 略過 */ } };
-  const XR_FACE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6oVgw4qNyZDsU8dyKbuIZgv8AFTmZbeMsSBgZJJ6D1PtWXNdWKsKcRLhRya8V/aO+LUngfRRoOjz7da1JTvlU82sJ4LD0Zug9OT6VL43/AGofBvg/VW020SfXrlP9dJZOvkxH+7vP3m+nHvXy/wDEbxnL458U32uSqwFzIWSNjny16Kue+ABTsNI9k/Zy8c+Dfh74E1XU9Z1COLVLm7IMI+eeZFA2hR6ZJ5Jxmsb4h/tXeI9XV7PwvFFo1s2QZxiS4I9j0X6gfjXhT525ZuF6D0qHO5sYJduCo7e1WFrlq81K81SVrrULqW4mfJMkrli34mmJ+7JAIJI+bHah4BHA7uQzbcfT2phi8vyVyRI33iPQ1LfQdiUM2Qfwp6gMMDDc44FCAiAuR84JT8elS+X5bAKSQBindIkiMTAk5PvipYpZ7dlkjmkjkU5DKcEUrHAxRndyTk+9Q59ho7Lwx8Y/HHhWQGx165MQ/wCWMp8xD9VbIr2XwV+1oHdIPGGlKiNx9s05WbZ7tESTj3Un6V8zEYFPilaM5U4PUUlMGj9C/C/jXw74zs/tnh/V7XUYh97yX+ZP95Tyv4itlkVhz+dfnPp2uapoWoR6no99PYX8XKXELlWPsfUexr6A+HX7W5MlvpnjywELNhP7VtB8hPrJH29yv5Vd0xcvY+ld5jOGORUoIYZBrPstQtdVtIr6zuYrq2nUPFNEwZHU9CCOtTq5Q8VnGpZjcdCzRSK4cZFLW6IKyHDZ/KuG+Jfgu28VWs03ibxPe6Z4as4TLPa2biES4GS80mCWUdkHHrkmu8ERIyeK+Of2k/jNceKtbufCGiXO3QrGQJcPH1vJ1POT3RTwB0JBPpWME0abs828WXnhptbmi8KQXkWmJlYZLtgZZR/eIAAX2HpWA7jJzwOtRRjYhkfrjPNQsSxJJ5rQdiy0oYAgfInP1ParNnCIv3rkGRs9T0qlZwi7vLe2aZYEllVDI/3YwSBuPsOtdj458U6GLO38L+ErRE0mwfc9/JGPP1CUcGVj1CnnA9MUXHY5ufawXcQqhgT71We4Quzctgrj6DmoHneX7zZphqUgSNBZDJLgcBnD46/w1PzWQHZRwxFPE7nGWY46UnG4WNQ80VTGoEKAVyfXNMNy7vkMVHoKjlYrF8nAqtcykOERtpAySKX7V+7xxuFVCxdmYnJxTjHUEhyzTSEJ5jEk1YS6UxhXGSetVYDiVD0+YGmseT9TVNDsevfBb4x6h8NtQS2uZpLvw3cyYubVjlrVj/y1j/qO/wBea+z7K9ttStIbyznjuLadBJFLGcq6kZBBr81Yrh4zkNkdD/hX0n+zH8WW02VPCWqz7tPnf/RJHP8Ax7yMfu5/uMT+DEetJwuJux9PqxU5FWEcOMimTfcGPWolYqciknyOxNuZXOA+PvxGPw58AXV1aS+Xql8fsliRjKuRy/8AwEZP1xXwSWLuWZizMckk8k+pr3f9r/xUNV8eWOgxSbodJtA0gB4E0vzH8kCfnXgiuGP0rZjjoieWQsNvGPao1UscDrSU9RhS2cdhUldCMqRwaMYra1zSrfSLPTIt8pvLi1W7mDMNsYk5jUDHXZtYnP8AHjtWPtJxgE56UDTGgUpoKlCQwwRShHcZVSRQA00mafsdjgKSfpSPG0Zw4INAxuaXcaSl20AOzzSUnQ0uaBBRQaSgDtPD3h2Dxp4W1YW5C65ocAu4YkUZvLQH94Pd48hh6qT6Vh+G9TOl6jDPguqtlkBxvX+JfxFQ+HNcu/DetWmq2UjRy275ODjcp4ZT7FSQR71UeRPtMjwjZGXLIPQZ4H5UhNH6CfDbxYPE3hyJZp/Pu7VUDynrPEy7opv+BL1/2lYdq6yvmb9nHxeZbrTLGSXLky2R5+9C4MiD/gEitj2lNfTPasqm4on52fEnVpNd8b63qkjbnu7l5fwJ+UfguB+FcrGMsK2/F9k+ma/eWjuXZNjbjwSGRWH6EViRHD1utge5PTsBoyrMRxxiomfBwKdmkNmlq2pvrWpPeyrsLRxRhR/CqRqgA/Bah80BRjAOMD2HrVUPjgfnTgeQT0pklqFVPLDk+vp/jU2fQAACqnm8ZGc+tPR2cjPXtRYTLisuDjGfXFQyxLMuG6etTGxvEtnuTEfLjKhz/dB6H6Hpn1qsJjkLnqcUnHTQSdiIWB3/AHvl9e9RTQtC+08jsa0lfOAabKoeMjaCfeou1uXzMzKQgirUUarMQVz9e1BjEkirgfOT+HNO47lYdaNuCccirV2iLwiAY6moAp3A9jwapO47kang+1dDrmgWll4Y8Na1ZvK39pRXEd0rkEJcRSlSF9AUaM4+tYDDazA/WrUuqXcuk2+lPJm0t55LiNcfdeRVDfmEWgDvPgprp0bxfptw2NlpcpO3+591v0Yn8K+7wuWx74r86fAUmPFVjCWwly5t2Ps4K/8As1ff/gnVTrnhbRtSY5e5s4nfP9/aA36g1nNXaJeh8L/GnQbnR/FNrd3Egf8AtPT4JwAMbCi+Syn3DRH864BcjNfRf7ZHhz+y9Y8PajChFtcR3MfThX8wSEfm7H8a+dF5NbEpir8oDHqegpQxGB1JphyCQe1PckFSOhoGPzgZPWk3kUxmJyTUjhQkbLnJBzSBkkalickgAZNe8/BH9n6XxOLfxJ4oikh0jIe3smyHuh2ZvRP1P0pv7OvwSj8UmPxh4jiD6SkhFnaN0unU4Lv/ALAI6dyPQc/TXiOx1q90sW/h7VbbSLvcuLia0FwqoOoCZAz05qZS6GkIdWc742+F+meI7KJrC0sre7toWt0jaPbBcQHrBIF5CnGQw5UgEdwflTx18JdZ8MPc31rpeoLp8TnzIpl3y2p7hivDp6SLwR1ANfSv/COfGbTpWktvHPhzVVP/ACzv9LMQH4xnP61Vm8Z/FLwfC0/izwdp+v6cuTJc+HpSZIl7kwvyw+lJXRUop6s+SIdJurixbU7FTcW8H/HwqctB7sOuz/a6euK2fCOjQ+KZpdJhfy9WlTfYqzfJcMMkw57Mw+6e5GO9e+zfDjwX8VrT/hL/AIZaqND1iJzv8gGNRIRyksX8BPsCD6EV554m+GVxptwkl/F/wjGtx4f7VDGf7PuXB++pXPktnnj5fYVV0ZuDR5LdwNbzMssbxyRkpIjDDLjggj1BqtNDKII5g25eRlR05r3nxH8OtS8dErqGnDR/Hqwb5EYD7Jr0YHEscg+US46jv3xXm/hXT7SPXJvDfibOmfaAbQzzptNlPn92zg/w5+VvZs9qSSQnocvNbNd2rXcfIGM/XuP0qiCWGB1rs00e48G+J7rw9r0TWsch8ibI3eS3VZB6r0YEdVzXOa9pM2h6nLbTJt2N2OR+B7gjkHuCKBlE43KxGakNoJDlCAG5+lMVDgj+62PzqzbnMS+wqZXWwnoWdEjNhqdncqx8yOeNgR2wwNfd/wAIyy+AtLLHIBnCn1Xz5MfhjFfC+l2jahqtlZowRppooQ390swGf1r798H6VFoPh2y0uAHyrMPAmTk4V2AzUti3PF/2xtOl1Lw94akTd5S6hLCcf33i+T8ypH418iqMDDAgg4Ir72+POgtr3wy1QxRGWfTmj1OJV6kwtuYD3Kb6+KvHWkLpfiOd4NptLvF1AynhkcbgR+dXCV0FrHOupznv0NOVC646VPawiadY2YKrMAWPbPep1tJImkynyxnaxHIyPf8AA1Y0rlVdkiYK4YcHihlAX02qTz7Cr2p6VLp62F7KCYNRhaaJwODtcqw+oI/UU0QlLlbWVMligz3IbB/kaQI+4PA1zpXw6+E3h3+3NQtdNt7fT4jJJcOFG9hvIHcnLdBzXMXn7U/gdL9rPS7TXNaKjJksrTKn6BiCfrirsXwVXxV4lHiPx9cR6kkKLHYaJEzG0skUYAJOPMbjk4AJz1GK8u/aT+IC6JejwD4Vjt9KtIoVfUjZRrEZCwysJKgfKFwSO+R6VNkbNtI9CtP2q/A06Brix8Q2pOfv2QYfmrV1/hD40eBfG8622ka9CLxuFtbkGCUn2DYz+BNfBWcdDivUfghpmiePfEQ8H+J7UTQz2sjWN1DiO4tZUO/5ZAMkEbuGyOBiiyEpSPr6y8FaFpniOXxDYWKWV/PAbec2/wC7Sdd24F0HDMD0brya23jSRCjqHRhgqwyD+Fcv8PPCus+DtHl0rVfEc2vxRzE2c1wmJoocDCO2TuIOea6qpZqtihLoenTWotWtUEStvQKSvlt6oRyp+mK8p+OHgSHxRFb2dj4O1jV9YMOY9XtpIoxEAcBJWcjf9CM46GvZa5D4h/E/w98M7OC51xrljcErFFbRb3bHXuAB7mhMUkrangx+GnxButBg0nxP4Qu9TlgHladqNtdwm4tRjiOQlvmhz/e+72Irhdc0TVtHWLRPGek3emMq7bW7mi3BFB+6SOJI/ocr9OK998P/ALS+i+K742GieFtevrsKX8hWgWRlHXarONx9hzXc6B4t8LfEa2uLBY1kngOLvStRt/LuLc/7cTc/8CGR71WpnyJ7M+Fb7TZbG+kt2aNlBGGjberjsQfQiiCMuRGgJbBwPXAJ/pWj47httP8AGmv2djGsFrb6hPFDGg4RQ5AAqb4e2q6jrs8k+WgsdOvLyTAz9yBscf7xWqSMGzR+FekTeIPiJ4dsIUMha+ilcAZ2ojB2J9gFr75t4Nke3IDbmY+nJJ/rXzB+x74X8/UNY8Ryrk29utrESOjOdzY/4Cg/76r6m270DDhqmSuxXKrxpKjJIqujAqysMhgeoNfJ3jv4Ppba1e+F5FYTQW8l54enLYF5aKSz2x9ZItxwByVAr6yrN1/wpovi+0istasluUglW4hYOySQyL0ZHUhlPuD04rOnLWxcj85IY3h81ShLhCMY6H/Oa+pIf2errxHpdvBLcab4esILSKK1jtIvtUtxwGaWdm2/MSSQB0zjOK80/aE+Gs3w38Wz31gxl0nVg8kQYf6h3yHX6Z6H3FfVHw/16PxJ4G0TVYGEnn2MRYj++FCsPwYEVpLQ0ppM+Yte+FGq6DFN4C1uaGR5ZGvvDd8vyxXMvAmtsn7juoUhSfvqP72a8w162m05tNnuY5IJRCsUqSIVZZIZNjAg8g7Qpr7Fn8HWXxa0jU5dfnufJe5mtrOGGTb9haGQp5uO8pZSeeikAdSa4P8AaW+HtzL8NNL1VnN9qOiMsd5d7QHuImUIZG98hCaIyvuOULao+gLWZZ7aCVSCskauD6ggGvkCz+GWo/Fv45+KdIkvWtbO21C4ubyc/MyJv2gKD1Y8AZ4AGe2K+m/hbqv9ufDjw1qBO5ptOhDH/aVdp/VTXAeLbi8+EfxVl8b6T4Y1fVtK1mz8rWVs4dwikVgVlQj+LA5BAHvzRHcdS7jdGV44/Y90SDw/cXXhTVNSXU7eJpEhvHWSO4IGduQoKk9j0z2ryL9mq0lufjBo7IjYgjuJZP8AZURMOfxIFe8eLv2sfCEXhm7fw9HqV3q8kZjhgmtHiWJyMZdjxhfQZzj8a5j9kjwhbx2Gq+LZZkku5m+wRoDkxKMM7N7sdvHoPeqlYzp3b1Pomloqvf39vplsbm6k8uIMiFsE8swVenuwrI6ScnFfFv7T/iBtY+Kt3aCXdBpcEVqozwrbd7/jlv0r7Txzg+uK8c+D3wz0DxN4i8XeNfEGnW2pX8mv3ltbxXKB44EjbGdh4LE9yOABirijKrKyPj3TtSudJvrfUbKZorm1kWaKRDgqynI5r7p8T+HdO8VaDp3i4XH9k6zY20eoW+qwrh4lCB2R/wC/GRkFT61w/wC0/wDCTwtB4Hn8S6RpFppuq288MebSMRrcCRwm1kHBPzAg4zxTf2g/F3/CC/CfT/CkM4Go6nbRWRAPzLAiKJW/EgL+JptakQkmmz5T17VE1jWr/UIozCl3dS3Cx5ztDsWAz+NfQ/7OXwmOt+FtXv74SRHVrXyMr8r/AGdmHyqexcI3PYMDXmnwW+DOo/EjU11C6tJl8P2rjzZB8v2tx0gjPqf4m6KMnrgV9yeFdDh8OaTFp6LGrj5n8sYXdgcKOygAKB6KKq9jFlPwH4LtfBOjPZQLEHnlM8oiTYikgAIo/uqqgDPJxnvXQRcFlPY1JUY4m+oolumJFc8GgMam+zk9SKX7Ovqa51TkacyPCv2sBHdeCbeExh5R50uR1RF2c/TcUr54+G/xk8X/AA5gls9EMV3p0kgdrW6jLxq54ypBBUnvg4NfQH7QVl4j8QXEnhjQNGub3UdUtliR1GEhtEkDvhj8u53Vc88Kqjq1eaWXwx/s3xXpfhVImlbQ4f7R125CnZ5nD+UpxyMCJB6lmrZJ21EpW2I7r9qXxsWlgh03w/pMjkvJIlszuWIxnBbBb6+nNe5/C3xnpvxa+HzW1/cpfXixPZ6nE6KjtnI3lBwAy4IxxnI7V8zz/CW91/4oa/4Y025SOHTZZWluZUJEaqu4jjv94D6VyOn6vrHw/wDEf23Q9Tktr6zcqs0f3ZVB6FejKfQ0WNFM+y/gh4e1Twh4Su/DmpLNt0zU7mG1eQf6y3JV0Ye3zH8c16F05HBrzH4P/G3TPiTYx2l4qafr0ajzbYnCT8feiJ6jg5XqPcc16bmoe5tG1hht4SCDDEd3Jyg5pyRpEu1FVFHZRgU6ikUFZHizSJ9e8P3mm2ssUM1wqhJZQSsZDBt2BySMZHvWvSZoADk555PevPdA8I+OPBWv6xqOl61o+sWOr3Bu57C7ge0KTEAF0ePeASAM/Lg4zwa9Dopp2JlFNWZ89/Hfxn4n0270a71y48MRWdhdpdRaHbTS3UtzMv3WkyqcDnA6Z5OaZ4D+COtfF3XpPH/xTF1FDcOGs9IJKExA5UOOqRjsvBbknGefRPifpmjWlpYtFp9iurarrVhAkgiXzpiLhGYZ6kBVJPtXrIGK1i7nNUXLoivY2FnpVlFZ2VtDa2sC7I4YUCoi+gA4FOdwwzgj0NTEBhg1Cfk4DjHoambIQ+OTdwetI3+tU1CW5zjFPDFmXPr1qFO+jHyjQ7AfeNHnP60maNhZsCsk30LshRK7HGaq32jrqTxNK21FkSSRQo/fbTlVY9doPOPatFIwg4FOrojB9WZuXY8v8QeFrHwVoWvXFnHLPqmuSSeZdbBkNIfnc47hcnA7KABxXyndeAb7Vdal1bxC0nh3Tr6dmtIZoGe9ulz8qwWw+djjAy21fevsH4vfEW3+HHh6O+jtEvtZupPsumWuMtLMw/MKBycew71l/Cj4XT6OzeLfF0x1PxdqIEk9xNz9mB6Rp/dAHHHSq5ewJniviHRdR/trwx8J/C+iWnhwXdoNR+06uga6NwQxL+amSjgJj5cc8dK9En1v4jfBvT7CbxlPZeMNJnnSz8+xVkvYpG+5kMAJAcY7HPetD46aRa61qGkXmgahbxeOtAf7fp9kX2TXsKnLxKD97OOMZ5yO9Zfxm+LHgLxJ8Nb7SRr8ces3dslza2qRSNNBcIwdVYAfIwYYIOCKOUpTaeh3fhz4leFvE8xtbLVI4r9OHsLxTb3MZ9DG+D+Wa6ivJNL1f4cfFTwjpN94kl0Jr2eFFkhu5o1mhn+6wXJDrlgcY9a5jWLb/hBdbtND+G/jXUpNX1CVEj0iWX7dZojkjezNnywoBPUk4rHW9mjrv2Z23xu8cL4Y0CO2tPEFppN7NMPMZpdsqxBS2FCgsCxCjIGcE/Wl+GHxh8K+K0sPDtt4gfUdajtV8x5oHj+0so+YqWHzH9eM1J4Z+BPhPSHGo6za/wDCSa5IfMuNR1MmUySHqQh+VR6DFcf+0x4WsNJ8NaP4p03T4LaTSL5Em+yp5JeCTgqSmD1AH/AjTsrjc3yctl+p634n8a+HvBti17rurWtjEpAAdsuxPZUGWJ+grlLf4ma94wXyvAvg7Up1kbamq6yhtLJR/fwf3j/QDmt3wp8LPAGlpa6xpPhqxE0saTRXNwDPKAwBBDSEnvXcQDL59BSTV7GEqjscT4Z+GM0OuweKPF2rv4g16BWW2IjEVrYBuohi5we25iT9K76iit0c7be4jZIOOtQjIH3OfU1OSAMmov8AXH/ZH61E0CGpGZDljxT34ZB708DA4pjcyr7UctkO92Q4qaFcAn1qHrVlRgAVnSV3cqbFqC/vrbTLKe9vJkgtreNpZZXOFRVGST7YqevIPjRrD+L9T074T6O5e91eRJtUkQ8WlirBm3e7YwB6fWugzRU8EWF18XfHyfEjVLWSDw/pytBoFrOPmk5+a4ZexJ6fQele1VV0+xtNH0+3sbSNILa3RYokHAUDgCrVA2cZ8TvhpZfETS4QbiTT9YsH8/TdSh4ktZRyD7qSBkV43qfxchstW0y28ZaakHirRPttpe2tvb7/ALdK8KrDJHgciQn8Ofavpc15F4J07SvHfxW8S+MpNOt2TRZk0qwlCD95IqkyTE45b5goPYCgF5mTp3wUb4lSWGt+O9Kh0eK2UG30u1Ci4YEDmeUDIHHEa9O5zW0mj6X8MPiF+50+0sdE8QW8NtbyxRBVtrmIFfKJ7B1II9WBzXrNZPinwvpfjHQ7nRdXg860uFwcHayMOQ6nswPINFRuer3FRSpJKK0QV5t+0Xbrc/BzxFn/AJZxxSflKtc54t8RfEz4LaOtrJbaf4q0zetvZarPIUuIyxwiTRg5dugBXr3ratPg54j8e3VrqHxP8Qi8s4Sk0WiaaphtS3XEn8TfifxrJRZ1yqxsa/wZ8dP4j0P+wdWhSz1/RYoo7m3HAkhKAxTIP7rKV+h+temQABc9zXjHx80OXws+n/E3w3fWWm61owEEsMziOPULY/8ALHH8RHYenuBXY+APi34T8e6Dbalb6laWdw42zWVxOqSwyDquCRkehHUUKFpXRzt3R3dMaVV75PtXEfET4reGvh1pS3l9dfariZSbaztmDy3B9R2C8cseBTfhj8TdJ+KPh9tV02OS2lhk8q5tJiC8D4yMkcEEcg/X0olNroCidjNOFRndlRFGSzHAHuTXmvhH47ab4k8fXXhNbDyYFmmtrTUBcB0uZY8ErgDAJGSvJyFNYFx4YX41+JdU1PWr++/4Qyzb7Dptnb3LQx3siHEs7Y+8u4FR649K8z8XaXpHhiTXtP8AA00txpUf2e/s3sbjLabqMJIYo5OWDR7gxXOMjPTFKmne7LcND7A60xeZWPoMV5v8EPiFf+O9I1D7Ys9xFYSRxwalJD5X2tWTLBh08xGyrFeDgHjNejxkBSx71o90ZWsf/9k=';
+  /* Q 版醫檢師頭部：男生＝俐落側分帥氣型；女生＝柔順長鮑伯＋蝴蝶結 */
+  const SK = '#fde6da', OL = '#241a3a';
+  function xrHead(g) {
+    if (g === '女') {
+      return `<path d="M78 140C58 178 62 218 84 226C99 230 106 216 107 196L173 196C174 216 181 230 196 226C218 218 222 178 202 140Z" fill="#6a3426" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="140" cy="138" rx="58" ry="55" fill="${SK}" stroke="${OL}" stroke-width="3"/>
+      <path d="M80 144C62 98 80 56 118 46C140 38 166 40 184 54C214 70 220 112 200 144C196 128 192 116 184 108C166 114 150 104 142 86C134 106 112 116 94 114C86 122 82 134 80 144Z" fill="#6a3426" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M104 70Q126 54 154 58M92 96Q96 80 108 70M186 96Q184 84 176 76" stroke="#a5604a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M176 66l-15-9v18zM176 66l15-9v18z" fill="#ff7aa2" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="176" cy="66" r="4.6" fill="#ffd166" stroke="${OL}" stroke-width="2"/>
+      <path d="M100 130Q113 122 128 128M152 128Q167 122 180 130" stroke="#3b2018" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <g class="eyes">
+        <g class="eye"><ellipse cx="116" cy="151" rx="14" ry="16" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="117" cy="154" rx="10" ry="12" fill="#5a3420"/><ellipse cx="117" cy="155" rx="5" ry="7" fill="#1c0f0a"/><circle cx="112" cy="148" r="5" fill="#fff"/><circle cx="122" cy="160" r="2.4" fill="#fff"/><path d="M101 144Q116 132 131 144" stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M101 145l-8-4M103 140l-8-8" stroke="#000" stroke-width="3" stroke-linecap="round"/></g>
+        <g class="eye"><ellipse cx="164" cy="151" rx="14" ry="16" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="165" cy="154" rx="10" ry="12" fill="#5a3420"/><ellipse cx="165" cy="155" rx="5" ry="7" fill="#1c0f0a"/><circle cx="160" cy="148" r="5" fill="#fff"/><circle cx="170" cy="160" r="2.4" fill="#fff"/><path d="M149 144Q164 132 179 144" stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M179 145l8-4M177 140l8-8" stroke="#000" stroke-width="3" stroke-linecap="round"/></g>
+      </g>
+      <path class="happy" d="M103 154Q116 138 129 154M151 154Q164 138 177 154" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="99" cy="174" rx="11" ry="6" fill="#ff8fab" opacity=".6"/><ellipse cx="181" cy="174" rx="11" ry="6" fill="#ff8fab" opacity=".6"/>
+      <path d="M141 168q-3 5 1 6" stroke="#c98a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M130 181Q135 178 140 181Q145 178 150 181Q146 192 140 192Q134 192 130 181Z" fill="#e8456b" stroke="#a02a48" stroke-width="1.8" stroke-linejoin="round"/>`;
+    }
+    return `<ellipse cx="84" cy="150" rx="9" ry="11" fill="${SK}" stroke="${OL}" stroke-width="2.5"/><ellipse cx="196" cy="150" rx="9" ry="11" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>
+      <path d="M84 118C84 84 108 80 140 80C172 80 196 84 196 118L196 150C196 178 172 194 140 194C108 194 84 178 84 150Z" fill="${SK}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M80 142C66 100 78 62 112 50C130 40 160 40 178 52C206 66 214 106 200 142C196 124 192 112 186 104C170 112 148 106 130 90C118 104 100 112 88 118C84 124 82 132 80 142Z" fill="#241f2e" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M112 68Q132 54 158 60M134 92Q152 108 176 106M98 88Q104 76 116 70" stroke="#5d5670" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M101 130Q116 120 131 127M149 127Q164 120 179 130" stroke="#17171c" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g class="eyes">
+        <g class="eye"><ellipse cx="116" cy="150" rx="11" ry="13.5" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="117" cy="153" rx="8" ry="10" fill="#2b1d12"/><ellipse cx="117" cy="154" rx="4" ry="6" fill="#0c0806"/><circle cx="113" cy="148" r="4.2" fill="#fff"/><circle cx="121" cy="158" r="1.8" fill="#fff"/><path d="M103 144Q116 136 129 144" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g class="eye"><ellipse cx="164" cy="150" rx="11" ry="13.5" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="165" cy="153" rx="8" ry="10" fill="#2b1d12"/><ellipse cx="165" cy="154" rx="4" ry="6" fill="#0c0806"/><circle cx="161" cy="148" r="4.2" fill="#fff"/><circle cx="169" cy="158" r="1.8" fill="#fff"/><path d="M151 144Q164 136 177 144" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      </g>
+      <path class="happy" d="M103 154Q116 138 129 154M151 154Q164 138 177 154" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="174" rx="9" ry="5" fill="#f7a6b4" opacity=".45"/><ellipse cx="180" cy="174" rx="9" ry="5" fill="#f7a6b4" opacity=".45"/>
+      <path d="M141 166q-4 6 1 7" stroke="#c98a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M128 180Q142 192 156 178" stroke="#a8394f" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M152 176l4 2" stroke="#a8394f" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
   const XR_STEPS = [
     { t: '收到檢體！先看檢體品質', p: 'EDTA 紫頭管送到血液檢驗室。目視確認：沒有凝塊、沒有溶血、血量足夠，才能往下做。', b: [660, 880], id: true },
     { t: '掃描條碼・核對身分', p: '嗶！病人姓名、檢體編號與醫囑項目（CBC／DC）全部吻合，才可以上機。', b: [1200] },
@@ -4248,8 +4295,8 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
     { t: 'WAM 檔下來・比對複檢規則', p: '分析結果自動傳到 WAM 工作站，系統逐項比對複檢規則與異常旗標…', b: [740, 620, 740] },
     { t: '', p: '', b: [880, 660, 880, 660] },
   ];
-  const XR_MS = [900, 800, 1000, 1200, 1400, 1300, 1900];
-  const XR_HTML = `<div class="xr-in">
+  const XR_MS = [4000, 5000, 5000, 5000, 5000, 5000, 6000]; /* 每個畫面停留 4–6 秒 */
+  const xrHtml = (g) => `<div class="xr-in">
     <div class="xr-bar"><span class="xr-dots">${XR_STEPS.map(() => '<i></i>').join('')}</span><button class="btn small" type="button" data-xr="skip">略過動畫 ⏭</button></div>
     <svg class="scene" viewBox="0 0 800 420" role="img" aria-label="Q 版醫檢師把檢體送進 XR-9000 自動化血球分析線">
       <rect width="800" height="420" fill="#eef6f8"/>
@@ -4316,28 +4363,16 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
       <!-- Q 版醫檢師 -->
       <g class="walk">
         <ellipse cx="140" cy="332" rx="74" ry="10" fill="#e3dca8"/>
-        <rect x="108" y="286" width="28" height="40" fill="#b89a74" stroke="#241a3a" stroke-width="2.5"/><rect x="144" y="286" width="28" height="40" fill="#b89a74" stroke="#241a3a" stroke-width="2.5"/>
-        <ellipse cx="120" cy="328" rx="20" ry="8" fill="#22357a" stroke="#241a3a" stroke-width="2"/><ellipse cx="162" cy="328" rx="20" ry="8" fill="#22357a" stroke="#241a3a" stroke-width="2"/>
+        <rect x="108" y="286" width="28" height="40" fill="${g === '女' ? '#fde6da' : '#b89a74'}" stroke="#241a3a" stroke-width="2.5"/><rect x="144" y="286" width="28" height="40" fill="${g === '女' ? '#fde6da' : '#b89a74'}" stroke="#241a3a" stroke-width="2.5"/>
+        <ellipse cx="120" cy="328" rx="20" ry="8" fill="${g === '女' ? '#e0527a' : '#22357a'}" stroke="#241a3a" stroke-width="2"/><ellipse cx="162" cy="328" rx="20" ry="8" fill="${g === '女' ? '#e0527a' : '#22357a'}" stroke="#241a3a" stroke-width="2"/>
         <path d="M98 198Q140 186 182 198L198 296Q140 304 82 296Z" fill="#fff" stroke="#241a3a" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M124 196L156 196L151 268L129 268Z" fill="#7fd3ea" stroke="#241a3a" stroke-width="2"/>
+        <path d="M124 196L156 196L151 268L129 268Z" fill="${g === '女' ? '#f7b6c8' : '#7fd3ea'}" stroke="#241a3a" stroke-width="2"/>
         <path d="M124 196L134 240M156 196L146 240M140 268V298M90 270H112" stroke="#241a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <path d="M131 198L140 228L149 198" stroke="#3a5f8f" stroke-width="2" fill="none"/>
         <rect x="132" y="226" width="16" height="22" rx="2" fill="#fff" stroke="#241a3a" stroke-width="2"/><text class="tn" x="140" y="236" text-anchor="middle" font-size="8" font-weight="700" fill="#241a3a">V</text><text class="tn" x="140" y="245" text-anchor="middle" font-size="8" font-weight="700" fill="#241a3a">K</text>
         <polyline points="100,210 104,248 132,198" fill="none" stroke="#241a3a" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><polyline points="100,210 104,248 132,198" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
         <polyline points="180,208 210,240 228,248" fill="none" stroke="#241a3a" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><polyline points="180,208 210,240 228,248" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-        <g class="head">
-          <ellipse cx="140" cy="136" rx="58" ry="55" fill="#fde6da" stroke="#241a3a" stroke-width="3"/>
-          <ellipse cx="84" cy="148" rx="9" ry="11" fill="#fde6da" stroke="#241a3a" stroke-width="2.5"/>
-          <path d="M78 152C64 110 74 70 108 56L104 38L124 52L132 28L146 50L162 32L166 54C198 62 216 100 204 152L197 132L192 146L186 118L174 128L168 106L156 124L148 102L138 124L126 104L118 126L108 108L100 132L92 118L86 146Z" fill="#17171c" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M120 66L134 84M150 62L156 86M174 70L172 92" stroke="#4a4a58" stroke-width="2.5" stroke-linecap="round"/>
-          <g class="eyes">
-            <g class="eye"><ellipse cx="116" cy="148" rx="13" ry="15" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="117" cy="152" rx="9" ry="11" fill="#111"/><circle cx="113" cy="146" r="4.5" fill="#fff"/></g>
-            <g class="eye"><ellipse cx="164" cy="148" rx="13" ry="15" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="165" cy="152" rx="9" ry="11" fill="#111"/><circle cx="161" cy="146" r="4.5" fill="#fff"/></g>
-          </g>
-          <path class="happy" d="M103 152Q116 136 129 152M151 152Q164 136 177 152" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <ellipse cx="100" cy="170" rx="9" ry="5" fill="#f7a6b4" opacity=".55"/><ellipse cx="180" cy="170" rx="9" ry="5" fill="#f7a6b4" opacity=".55"/>
-          <ellipse cx="142" cy="176" rx="3.2" ry="4" fill="#d6455a"/>
-        </g>
+        <g class="head">${xrHead(g)}</g>
         <circle cx="134" cy="194" r="11" fill="#fde6da" stroke="#241a3a" stroke-width="2.5"/>
         <g class="tube">
           <rect x="228" y="214" width="16" height="54" rx="7" fill="#f4e4ea" stroke="#241a3a" stroke-width="2.5"/>
@@ -4352,7 +4387,7 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
       </g>
       <g class="pop"><path d="M276 196L270 214L290 196Z" fill="#fff" stroke="#241a3a" stroke-width="2.5"/><rect x="262" y="160" width="76" height="38" rx="14" fill="#fff" stroke="#241a3a" stroke-width="2.5"/><text class="tb" x="300" y="187" text-anchor="middle" font-size="21" fill="#c93a63">嗶！</text></g>
     </svg>
-    <div class="xr-cap" aria-live="polite"><img src="${XR_FACE}" alt="Q 版醫檢師"><div><small id="xrN"></small><b id="xrTt"></b><p id="xrP"></p></div></div>
+    <div class="xr-cap" aria-live="polite"><svg class="xr-face" viewBox="56 32 168 190" role="img" aria-label="Q 版醫檢師">${xrHead(g)}</svg><div><small id="xrN"></small><b id="xrTt"></b><p id="xrP"></p></div></div>
     <div class="xr-foot"><label><input type="checkbox" id="xrNo">以後都略過上機動畫（首頁或上方按鈕可重新開啟）</label><span>按 Esc／Enter 也可略過</span></div>
   </div>`;
 
@@ -4392,7 +4427,7 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
     const id = 'B' + String(1000 + ((v.qi + 3) * 137 + c.age * 7) % 9000);
     const el = document.createElement('div');
     el.id = 'xr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'XR-9000 上機動畫，可按略過');
-    el.innerHTML = XR_HTML;
+    el.innerHTML = xrHtml(form.gender);
     document.body.appendChild(el);
     xrEl = el;
     const $x = (s) => el.querySelector(s);
@@ -4471,8 +4506,17 @@ window.BBImgData={"s01": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gA
       leave('');
     }
     else if (act === 'join') { screen = 'join'; message = ''; render(); }
+    else if (act === 'savebase') {
+      const el = document.getElementById('bbbase');
+      let u = (el && el.value || '').trim().split('#')[0].split('?')[0];
+      if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+      if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(u)) { toast('請貼上完整網址，例如 https://帳號.github.io/遊戲/'); return; }
+      p2pBaseSet(u); lastKey = ''; render();
+    }
+    else if (act === 'editbase') { p2pBaseSet(''); lastKey = ''; render(); }
     else if (act === 'p2phost') { if (net) net.close(); message = ''; net = p2pHost(); }
     else if (act === 'setup') { form.mode = b.dataset.mode; form.time = form.mode === 'solo' ? 0 : 1; screen = 'setup'; render(); }
+    else if (act === 'gender') { form.gender = b.dataset.g === '女' ? '女' : '男'; render(); }
     else if (act === 'avatar') { form.avatar = Number(b.dataset.i); render(); }
     else if (act === 'set') {
       const k = b.dataset.k, v = Number(b.dataset.v);
